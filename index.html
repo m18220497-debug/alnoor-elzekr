@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الذكر</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#092e27;
+ color:#f1d58b;
+ font-family:Tahoma,Arial;
+ text-align:center;
+ padding:25px 15px;
+}
+.card{
+ max-width:420px;
+ margin:20px auto;
+ padding:25px 18px;
+ border:2px solid #bd9950;
+ border-radius:25px;
+ background:#12463a;
+}
+h1{font-size:32px;margin:12px}
+p{color:#fff}
+select{
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ font-size:17px;
+ margin:15px 0;
+}
+#count{
+ font-size:65px;
+ margin:25px;
+ font-weight:bold;
+}
+.circle{
+ width:175px;height:175px;
+ border-radius:50%;
+ border:5px solid #d5b66b;
+ background:#092e27;
+ color:#f1d58b;
+ font-size:25px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button{cursor:pointer}
+.small{
+ padding:12px 20px;
+ border:1px solid #d5b66b;
+ border-radius:12px;
+ background:#d5b66b;
+ color:#092e27;
+ font-size:16px;
+ margin:8px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>📿 نور الذكر</h1>
+<p>﴿ فَاذْكُرُونِي أَذْكُرْكُمْ ﴾</p>
+<p>اختر الذكر الذي تريد ترديده</p>
+
+<select id="dhikr">
+<option>سبحان الله</option>
+<option>الحمد لله</option>
+<option>الله أكبر</option>
+<option>أستغفر الله</option>
+<option>لا إله إلا الله</option>
+<option>لا حول ولا قوة إلا بالله</option>
+</select>
+
+<div id="count">0</div>
+
+<button class="circle" onclick="tasbeeh()">
+اضغط<br>للتسبيح
+</button>
+
+<p>إجمالي التسبيحات: <span id="total">0</span></p>
+
+<button class="small" onclick="resetCount()">تصفير العداد</button>
+</div>
+
+<script>
+let count=0;
+let total=Number(localStorage.getItem("total")||0);
+document.getElementById("total").textContent=total;
+
+function tasbeeh(){
+ count++;
+ total++;
+ document.getElementById("count").textContent=count;
+ document.getElementById("total").textContent=total;
+ localStorage.setItem("total",total);
+ if(navigator.vibrate) navigator.vibrate(30);
+}
+
+function resetCount(){
+ count=0;
+ document.getElementById("count").textContent=0;
+}
+</script>
+</body>
+</html>
